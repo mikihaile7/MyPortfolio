@@ -4,3 +4,6 @@ node_modules
 .DS_Store
 client/dist
 .vercel
+e2e/cypress/videos
+e2e/cypress/screenshots
+submission

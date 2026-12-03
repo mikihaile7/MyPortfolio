@@ -1,6 +1,6 @@
 // src/pages/About.jsx
 import React from 'react';
-import profilePic from '../assets/profile.jpg';
+import profilePic from '../assets/profile.webp';
 import resumePdf from '../assets/resume.pdf';
 
 export default function About() {
@@ -9,7 +9,7 @@ export default function About() {
       <h2>About Me</h2>
       <div className="about-grid">
         <div className="profile-card">
-          <img src={profilePic} alt="Mikias Haile" className="profile-img" />
+          <img src={profilePic} alt="Mikias Haile" className="profile-img" width="560" height="560" />
         </div>
         <div className="bio-card">
           <h3>Mikias Haile</h3>

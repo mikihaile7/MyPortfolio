@@ -2,9 +2,10 @@
 import AdminCollection from '../components/AdminCollection.jsx';
 import useCollection from '../hooks/useCollection.js';
 import { projectsApi } from '../api/api.js';
-import webappImg from '../assets/webapp.jpg';
-import dataImg from '../assets/data.jpg';
-import sqlImg from '../assets/sql.jpg';
+import { completionLabel, formatDate } from '../utils/date.js';
+import webappImg from '../assets/webapp.webp';
+import dataImg from '../assets/data.webp';
+import sqlImg from '../assets/sql.webp';
 
 const images = [webappImg, dataImg, sqlImg];
 
@@ -21,10 +22,10 @@ export default function Projects() {
         <div className="projects-grid">
           {items.map((p, i) => (
             <div key={p._id} className="project-card">
-              <img src={images[i % images.length]} alt={p.title} className="project-img" />
+              <img src={images[i % images.length]} alt={p.title} className="project-img" width="512" height="512" loading="lazy" />
               <h3>{p.title}</h3>
               {p.completion && (
-                <p className="project-date">Completed {new Date(p.completion).toLocaleDateString()}</p>
+                <p className="project-date">{completionLabel(p.completion)} {formatDate(p.completion)}</p>
               )}
               <p className="project-desc">{p.description}</p>
               {actions(p)}

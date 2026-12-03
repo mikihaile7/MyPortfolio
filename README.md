@@ -36,3 +36,19 @@ npm run dev               # API on :3000, React on http://localhost:5173
 `vercel.json` serves the React build and routes `/api/*` and `/auth/*` to `server.js`.
 In Vercel → Project → Settings → Environment Variables add `MONGODB_URI` and `JWT_SECRET`,
 and in MongoDB Atlas → Network Access allow `0.0.0.0/0`.
+
+## Testing (Assignment 4)
+```bash
+npm --prefix client test             # unit tests (Vitest + React Testing Library)
+npm --prefix e2e install             # once
+npm --prefix e2e test                # E2E tests (Cypress, video saved in e2e/cypress/videos)
+npm --prefix e2e run open            # Cypress app, including the AI test (cy.prompt, needs a Cypress Cloud login)
+```
+E2E tests run against a temporary in-memory MongoDB, never the real database.
+
+## CI/CD
+GitHub Actions (`.github/workflows/ci.yml`) runs the unit tests, build and E2E tests on every pull request and on `main`.
+Vercel deploys `main` automatically.
+
+## Performance
+Pages are code-split with `React.lazy`, images are resized WebP files, and hashed assets are cached for a year.

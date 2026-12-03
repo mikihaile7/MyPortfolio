@@ -1,17 +1,20 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext.jsx';
 import PrivateRoute from './auth/PrivateRoute.jsx';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
-import About from './pages/About';
-import Projects from './pages/Projects';
-import Education from './pages/Education';
-import Services from './pages/Services';
-import Contact from './pages/Contact';
-import Signin from './pages/Signin';
-import Signup from './pages/Signup';
-import Messages from './pages/Messages';
 import './App.css';
+
+// Code splitting: each page is downloaded only when it is opened
+const About = lazy(() => import('./pages/About'));
+const Projects = lazy(() => import('./pages/Projects'));
+const Education = lazy(() => import('./pages/Education'));
+const Services = lazy(() => import('./pages/Services'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Signin = lazy(() => import('./pages/Signin'));
+const Signup = lazy(() => import('./pages/Signup'));
+const Messages = lazy(() => import('./pages/Messages'));
 
 export default function App() {
   return (
@@ -20,6 +23,7 @@ export default function App() {
         <div className="app-shell">
           <Navbar />
           <main className="main-content">
+            <Suspense fallback={<p className="muted">Loading...</p>}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
@@ -39,6 +43,7 @@ export default function App() {
               />
               <Route path="*" element={<section className="page-container"><h2>Page not found</h2></section>} />
             </Routes>
+            </Suspense>
           </main>
           <footer className="footer">
             <p>&copy; {new Date().getFullYear()} Mikias Haile - Portfolio Site.</p>

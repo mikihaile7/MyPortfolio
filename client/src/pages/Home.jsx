@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import profilePic from '../assets/profile.jpg'; // Adjust to hero.png if you prefer that image
+import profilePic from '../assets/profile-small.webp';
 
 export default function Home() {
   return (
@@ -12,7 +12,10 @@ export default function Home() {
         {/* Profile / Hero Picture */}
         <img 
           src={profilePic} 
-          alt="Mikias Haile" 
+          alt="Mikias Haile"
+          width="160"
+          height="160"
+          fetchPriority="high"
           className="hero-image"
           style={{ width: '160px', height: '160px', borderRadius: '50%', objectFit: 'cover', margin: '20px 0' }}
         />
