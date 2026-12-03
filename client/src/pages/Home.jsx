@@ -29,6 +29,15 @@ export default function Home() {
           </p>
         </div>
 
+        {/* Added through the CI/CD pipeline for Assignment 4 */}
+        <div className="update-box">
+          <h2>Latest Update</h2>
+          <p>
+            This portfolio is now covered by unit tests and Cypress end-to-end tests. Every change is tested
+            automatically on GitHub, and the main branch is deployed to the cloud by Vercel.
+          </p>
+        </div>
+
         {/* Redirect buttons to other pages */}
         <div className="cta-group">
           <Link to="/about" className="btn btn-primary">About Me</Link>

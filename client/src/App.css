@@ -223,3 +223,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .nav-links { order: 3; width: 100%; gap: 0.5rem 1rem; }
   .main-content { padding: 1.5rem 1rem; }
 }
+
+.update-box { background: #fff; border-left: 4px solid #0f766e; padding: 1.25rem; margin: 1.5rem 0; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.update-box h2 { font-size: 1.2rem; margin-bottom: 0.4rem; }
