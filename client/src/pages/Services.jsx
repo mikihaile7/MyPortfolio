@@ -1,7 +1,7 @@
 import React from 'react';
-import webappImg from '../assets/webapp.jpg';
-import dataImg from '../assets/data.jpg';
-import sqlImg from '../assets/sql.jpg';
+import webappImg from '../assets/webapp.webp';
+import dataImg from '../assets/data.webp';
+import sqlImg from '../assets/sql.webp';
 
 export default function Services() {
   return (
@@ -12,7 +12,8 @@ export default function Services() {
         
         {/* Service 1: Web Application Development */}
         <div className="service-card" style={{ backgroundColor: '#ffffff', padding: '20px', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
-          <img 
+          <img
+            width="512" height="512" loading="lazy"
             src={webappImg} 
             alt="Web Application Development" 
             style={{ width: '100%', height: '180px', objectFit: 'cover', borderRadius: '8px', marginBottom: '16px' }}
@@ -25,7 +26,8 @@ export default function Services() {
 
         {/* Service 2: Data Analysis & Optimization */}
         <div className="service-card" style={{ backgroundColor: '#ffffff', padding: '20px', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
-          <img 
+          <img
+            width="512" height="512" loading="lazy"
             src={dataImg} 
             alt="Data Analysis & Optimization" 
             style={{ width: '100%', height: '180px', objectFit: 'cover', borderRadius: '8px', marginBottom: '16px' }}
@@ -38,7 +40,8 @@ export default function Services() {
 
         {/* Service 3: Database Architecture & SQL */}
         <div className="service-card" style={{ backgroundColor: '#ffffff', padding: '20px', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
-          <img 
+          <img
+            width="512" height="512" loading="lazy"
             src={sqlImg} 
             alt="Database Architecture & SQL" 
             style={{ width: '100%', height: '180px', objectFit: 'cover', borderRadius: '8px', marginBottom: '16px' }}

@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node serve.js",
+    "test": "start-server-and-test serve http-get://localhost:5174/api/projects \"cypress run --browser chrome --spec 'cypress/e2e/*.cy.js'\"",
+    "open": "start-server-and-test serve http-get://localhost:5174/api/projects \"cypress open --e2e --browser chrome\""
+  },
+  "devDependencies": {
+    "cypress": "^16.5.0",
+    "mongodb-memory-server": "^11.4.0",
+    "start-server-and-test": "^3.0.13"
+  }
+}
